@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#146b50">
+  <title>Waste Sorting Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <span class="eyebrow">A simple recycling helper</span>
+      <h1>Waste Sorting Guide</h1>
+      <p class="intro">Show one item to your camera, or choose a photo, to get a sorting suggestion.</p>
+    </header>
+
+    <section class="scanner" aria-label="Waste scanner">
+      <div class="camera-frame">
+        <video id="camera" autoplay muted playsinline aria-label="Camera preview"></video>
+        <div id="placeholder" class="placeholder"><span>♻</span><p>Camera preview will appear here</p></div>
+        <canvas id="capture" hidden></canvas>
+      </div>
+      <div class="actions">
+        <button id="cameraButton" class="primary">Start camera</button>
+        <button id="scanButton" disabled>Scan item</button>
+        <label class="upload">Choose photo<input id="photoInput" type="file" accept="image/*"></label>
+      </div>
+      <p id="modelStatus" class="status" role="status">Loading image recognition model…</p>
+    </section>
+
+    <section class="result-card" aria-live="polite">
+      <div class="result-heading"><span class="leaf">♻</span><h2>Sorting suggestion</h2></div>
+      <p id="result">Show one waste item clearly to the camera.</p>
+      <div class="actions result-actions">
+        <button id="speakButton">Speak result</button>
+        <button id="resetButton">Reset scan</button>
+      </div>
+      <p class="note">Sorting rules vary by location. Check your local recycling guidance.</p>
+    </section>
+    <footer>Image recognition runs in your browser. Camera access requires permission and a secure connection (HTTPS) when hosted.</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+  <script src="app.js"></script>
+</body>
+</html>
