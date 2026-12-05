@@ -1,0 +1,1 @@
+Replace the existing app.js and index.html in the GitHub master branch with these files. The page will load the trained Teachable Machine model at https://teachablemachine.withgoogle.com/models/RJg9xHnSB/. Render should redeploy automatically after the commit.
